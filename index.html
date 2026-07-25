@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitaCore — Legal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: #f2f7f3;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #3a7d44 100%);
+      padding: 48px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(255,255,255,0.08) 0%, transparent 70%);
+    }
+    header img {
+      width: 100px;
+      height: 100px;
+      border-radius: 22px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      margin-bottom: 18px;
+      position: relative;
+    }
+    header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+      position: relative;
+    }
+    header p {
+      margin-top: 8px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      position: relative;
+    }
+
+    /* ── NAV TABS ── */
+    nav {
+      display: flex;
+      background: #fff;
+      border-bottom: 1px solid #e0ebe2;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+    }
+    nav button {
+      flex: 1;
+      padding: 16px 8px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #888;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    nav button.active {
+      color: #2e7d32;
+      border-bottom-color: #2e7d32;
+    }
+
+    /* ── CONTENT ── */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1b5e20;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card h2 .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #2e7d32;
+      margin: 20px 0 8px;
+    }
+    .card h3:first-of-type { margin-top: 4px; }
+
+    .card p, .card li {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #444;
+    }
+    .card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+    .card li { margin-bottom: 4px; }
+
+    .badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #f0f0f0;
+      margin: 18px 0;
+    }
+
+    /* ── DISCLAIMER BANNER ── */
+    .disclaimer {
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      border: 1px solid #a5d6a7;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .disclaimer .emoji { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .disclaimer p { font-size: 13px; color: #2e7d32; line-height: 1.6; font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: #aaa;
+    }
+    footer a { color: #2e7d32; text-decoration: none; }
+
+    /* ── CONTACT BUTTON ── */
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2e7d32, #3a7d44);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      margin-top: 8px;
+      box-shadow: 0 4px 14px rgba(46,125,50,0.3);
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 26px; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <img src="vita.PNG" alt="VitaCore Logo" />
+  <h1>VitaCore</h1>
+  <p>Vitamins &amp; Supplement Guide</p>
+</header>
+
+<!-- NAV -->
+<nav>
+  <button class="active" onclick="show('privacy', this)">🔒 Privacy Policy</button>
+  <button onclick="show('terms', this)">📄 Terms of Use</button>
+  <button onclick="show('contact', this)">✉️ Contact</button>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ── PRIVACY POLICY ── -->
+  <div id="privacy" class="section active">
+
+    <div class="disclaimer">
+      <span class="emoji">🛡️</span>
+      <p>VitaCore is built with your privacy in mind. We do not sell your data. We do not share it with advertisers. Your health information stays on your device.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">Last updated: July 2026</span>
+      <h2><span class="icon">📋</span> Overview</h2>
+      <p>This Privacy Policy explains how VitaCore ("we", "our", or "the app") collects, uses, and protects information when you use our iOS application. By using VitaCore, you agree to this policy.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">📱</span> Data We Collect</h2>
+
+      <h3>Data Stored On Your Device Only</h3>
+      <p>The following data is stored locally on your device using UserDefaults and is never transmitted to our servers:</p>
+      <ul>
+        <li>Your supplement stack and daily check-ins</li>
+        <li>Notification preferences (morning/evening reminders)</li>
+        <li>Language preference (English / Danish)</li>
+        <li>Athlete mode setting</li>
+        <li>Daily streak counter</li>
+        <li>App subscription status (Pro/Free)</li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <h3>Data We Do NOT Collect</h3>
+      <ul>
+        <li>We do not collect your name, email, or personal identity</li>
+        <li>We do not collect health or medical data</li>
+        <li>We do not track your location</li>
+        <li>We do not use advertising trackers or analytics SDKs</li>
+        <li>We do not access your contacts, photos, or camera</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">💳</span> Subscriptions & Payments</h2>
+      <p>VitaCore offers an optional Pro subscription (monthly and annual). All payments are processed securely by <strong>Apple via the App Store</strong>. We never receive, store, or handle your payment card details.</p>
+      <div class="divider"></div>
+      <h3>Subscription Management</h3>
+      <p>You can manage, pause, or cancel your subscription at any time through <strong>Settings → Apple ID → Subscriptions</strong> on your iPhone. Cancellation takes effect at the end of the current billing period.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">🍎</span> Apple Services</h2>
+      <p>VitaCore uses the following Apple platform services:</p>
+      <ul>
+        <li><strong>StoreKit 2</strong> — for subscription management</li>
+        <li><strong>UserNotifications</strong> — for optional daily reminders</li>
+        <li><strong>UserDefaults</strong> — for local data persistence</li>
+      </ul>
+      <div class="divider"></div>
+      <p>These are standard iOS frameworks. No third-party analytics, advertising, or tracking SDKs are included in VitaCore.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">👶</span> Children's Privacy</h2>
+      <p>VitaCore is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has provided personal information through the app, please contact us and we will delete it.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">🔄</span> Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+    </div>
+
+  </div>
+
+  <!-- ── TERMS OF USE ── -->
+  <div id="terms" class="section">
+
+    <div class="disclaimer">
+      <span class="emoji">⚕️</span>
+      <p>VitaCore provides general educational information only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider before starting any supplement.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">Last updated: July 2026</span>
+      <h2><span class="icon">📄</span> Agreement</h2>
+      <p>By downloading or using VitaCore, you agree to these Terms of Use. If you do not agree, please do not use the app. These terms apply to all users of VitaCore, including free and Pro subscribers.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">✅</span> Permitted Use</h2>
+      <p>VitaCore is licensed to you for personal, non-commercial use only. You may use the app to:</p>
+      <ul>
+        <li>Browse vitamin and supplement educational content</li>
+        <li>Track your daily supplement intake</li>
+        <li>Review supplement interaction information</li>
+        <li>Set personal supplement reminders</li>
+        <li>Access sport and performance supplement guides</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">🚫</span> Prohibited Use</h2>
+      <p>You may not:</p>
+      <ul>
+        <li>Reverse engineer, decompile, or copy the app</li>
+        <li>Use the app for commercial purposes without written permission</li>
+        <li>Attempt to extract or scrape our content or data</li>
+        <li>Use the app in any way that violates applicable law</li>
+        <li>Share your Pro subscription access with others</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">⚕️</span> Medical Disclaimer</h2>
+      <p>The information provided in VitaCore is for <strong>educational purposes only</strong> and is not intended as medical advice. VitaCore does not:</p>
+      <ul>
+        <li>Diagnose any medical condition</li>
+        <li>Prescribe supplements or medications</li>
+        <li>Replace the advice of a doctor or pharmacist</li>
+        <li>Guarantee results from any supplement protocol</li>
+      </ul>
+      <div class="divider"></div>
+      <p>Always consult a licensed healthcare professional before starting, changing, or stopping any supplement regimen — especially if you are pregnant, nursing, taking medications, or have a medical condition.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">💳</span> Subscription Terms</h2>
+      <h3>Free Trial</h3>
+      <p>VitaCore Pro includes a 7-day free trial for new subscribers. Your trial begins on the date you subscribe. You will not be charged during the trial period.</p>
+      <div class="divider"></div>
+      <h3>Auto-Renewal</h3>
+      <p>After the trial, your subscription auto-renews at the selected price (monthly or annual) unless cancelled at least 24 hours before the end of the current period. Renewal charges occur within 24 hours of the end of the current period.</p>
+      <div class="divider"></div>
+      <h3>Cancellation</h3>
+      <p>Cancel anytime via <strong>Settings → Apple ID → Subscriptions</strong>. No refunds are provided for partial subscription periods, except where required by law.</p>
+      <div class="divider"></div>
+      <h3>Price Changes</h3>
+      <p>We reserve the right to change subscription pricing. You will be notified in advance of any price changes through the App Store.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">⚖️</span> Limitation of Liability</h2>
+      <p>To the fullest extent permitted by law, chmays.app and the developers of VitaCore shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the app or reliance on its content. The app is provided "as is" without warranties of any kind.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">🌍</span> Governing Law</h2>
+      <p>These terms are governed by the laws of Lebanon and applicable international laws. Any disputes shall be resolved through binding arbitration or in the courts of Lebanon, unless otherwise required by local consumer protection law in your jurisdiction.</p>
+    </div>
+
+  </div>
+
+  <!-- ── CONTACT ── -->
+  <div id="contact" class="section">
+
+    <div class="card">
+      <h2><span class="icon">✉️</span> Get in Touch</h2>
+      <p>Have a question about VitaCore, your subscription, or our privacy practices? We're happy to help.</p>
+      <div class="divider"></div>
+      <h3>Support Email</h3>
+      <p>For all inquiries including subscription issues, bug reports, and general feedback:</p>
+      <br/>
+      <a class="contact-btn" href="mailto:support@chmays.app">✉️ support@chmays.app</a>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">🌐</span> Developer</h2>
+      <p>VitaCore is developed and maintained by <strong>chmays.app</strong>, an independent iOS and web developer.</p>
+      <div class="divider"></div>
+      <h3>Other Apps</h3>
+      <p>Explore our full portfolio of apps at:</p>
+      <br/>
+      <a class="contact-btn" href="https://shiftdesk.github.io/chmays/" target="_blank">🔗 chmays.app</a>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">⏱️</span> Response Time</h2>
+      <p>We aim to respond to all support emails within <strong>2 business days</strong>. For App Store subscription issues, Apple Support may be able to assist faster at <a href="https://support.apple.com" target="_blank" style="color:#2e7d32;">support.apple.com</a>.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 VitaCore · <a href="mailto:support@chmays.app">support@chmays.app</a> · Built by <a href="https://shiftdesk.github.io/chmays/" target="_blank">chmays.app</a></p>
+</footer>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
