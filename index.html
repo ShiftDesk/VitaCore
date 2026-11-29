@@ -222,11 +222,11 @@
 
     <div class="disclaimer">
       <span class="emoji">🛡️</span>
-      <p>VitaCore is built with your privacy in mind. We do not sell your data. We do not share it with advertisers. Your health information stays on your device.</p>
+      <p>VitaCore is built with your privacy in mind. We do not sell your data. We do not share it with advertisers. We have no servers and no accounts — your data stays on your device, in your own iCloud (if you turn on sync), and in Apple Health (only if you turn it on).</p>
     </div>
 
     <div class="card">
-      <span class="badge">Last updated: July 2026</span>
+      <span class="badge">Last updated: November 2026</span>
       <h2><span class="icon">📋</span> Overview</h2>
       <p>This Privacy Policy explains how VitaCore ("we", "our", or "the app") collects, uses, and protects information when you use our iOS application. By using VitaCore, you agree to this policy.</p>
     </div>
@@ -234,27 +234,55 @@
     <div class="card">
       <h2><span class="icon">📱</span> Data We Collect</h2>
 
-      <h3>Data Stored On Your Device Only</h3>
-      <p>The following data is stored locally on your device using UserDefaults and is never transmitted to our servers:</p>
+      <h3>Data Stored On Your Device</h3>
+      <p>The following data is stored on your device. We do not have servers, and this data is never sent to us:</p>
       <ul>
-        <li>Your supplement stack and daily check-ins</li>
-        <li>Notification preferences (morning/evening reminders)</li>
-        <li>Language preference (English / Danish)</li>
-        <li>Athlete mode setting</li>
-        <li>Daily streak counter</li>
+        <li>Your supplement stack, including supplements you add yourself, doses and time of day</li>
+        <li>Daily check-ins, history calendar, skipped days and streaks</li>
+        <li>Stock counts (how many pills are left) if you choose to track them</li>
+        <li>Profile details you choose to enter: name or nickname, age, gender and diet type</li>
+        <li>Reminder preferences and times</li>
+        <li>Language preference (English / Danish) and athlete mode setting</li>
         <li>App subscription status (Pro/Free)</li>
       </ul>
+      <p>This data is shared only with the VitaCore widget on the same device (through an Apple App Group), so the widget can show and update today's supplements.</p>
 
       <div class="divider"></div>
 
       <h3>Data We Do NOT Collect</h3>
       <ul>
         <li>We do not collect your name, email, or personal identity</li>
-        <li>We do not collect health or medical data</li>
+        <li>We do not collect or receive any health or medical data — see "Apple Health" below</li>
         <li>We do not track your location</li>
         <li>We do not use advertising trackers or analytics SDKs</li>
         <li>We do not access your contacts, photos, or camera</li>
       </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">❤️</span> Apple Health (HealthKit)</h2>
+      <p>Apple Health is <strong>optional and off by default</strong>. You can turn it on in the app under <strong>Profile → Sync → Apple Health</strong>.</p>
+      <ul>
+        <li>When it is on, VitaCore <strong>writes</strong> the vitamins and minerals you mark as taken (for example Vitamin D, Iron or Magnesium, with the dose you entered) to the Health app.</li>
+        <li>If you un-mark a supplement on the same day, VitaCore removes that entry from Health again.</li>
+        <li>VitaCore <strong>never reads</strong> any data from Apple Health.</li>
+        <li>Health data is <strong>never used for advertising, marketing or data mining</strong>, and is <strong>never shared with or sold to third parties</strong>.</li>
+        <li>Health data is never stored in iCloud by VitaCore and never leaves your device through us.</li>
+      </ul>
+      <div class="divider"></div>
+      <p>You can stop sharing at any time in the Health app (<strong>Profile → Apps → VitaCore</strong>) or by turning the switch off in VitaCore. Entries already saved in Health stay there until you delete them in the Health app.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">☁️</span> iCloud Sync</h2>
+      <p>iCloud Sync is an <strong>optional Pro feature and off by default</strong>. You can turn it on under <strong>Profile → Sync → iCloud Sync</strong>.</p>
+      <p>When it is on, your stack, history, skipped days, streaks, reminder settings and profile details are stored in <strong>your own private iCloud account</strong> by Apple, so they stay the same on your other devices and on a new iPhone. We have <strong>no access</strong> to this data. You can turn sync off at any time.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">🗑️</span> Deleting Your Data</h2>
+      <p>You can delete all your data at any time in the app under <strong>Profile → Delete All My Data</strong>. This removes everything VitaCore has stored on your device and in your iCloud sync copy. Deleting the app also removes the data stored on your device.</p>
+      <p>You can also contact us at <a href="mailto:support@chmays.app" style="color:#2e7d32;">support@chmays.app</a> — but since we do not hold any of your data on servers, there is nothing for us to delete on our side.</p>
     </div>
 
     <div class="card">
@@ -270,8 +298,11 @@
       <p>VitaCore uses the following Apple platform services:</p>
       <ul>
         <li><strong>StoreKit 2</strong> — for subscription management</li>
-        <li><strong>UserNotifications</strong> — for optional daily reminders</li>
-        <li><strong>UserDefaults</strong> — for local data persistence</li>
+        <li><strong>UserNotifications</strong> — for optional daily and low-stock reminders</li>
+        <li><strong>UserDefaults / App Groups</strong> — for storing data on your device and sharing it with the VitaCore widget</li>
+        <li><strong>WidgetKit</strong> — for home screen, lock screen and Control Center widgets</li>
+        <li><strong>HealthKit</strong> — only if you turn on Apple Health (write-only, see above)</li>
+        <li><strong>iCloud key-value storage</strong> — only if you turn on iCloud Sync</li>
       </ul>
       <div class="divider"></div>
       <p>These are standard iOS frameworks. No third-party analytics, advertising, or tracking SDKs are included in VitaCore.</p>
@@ -298,7 +329,7 @@
     </div>
 
     <div class="card">
-      <span class="badge">Last updated: July 2026</span>
+      <span class="badge">Last updated: November 2026</span>
       <h2><span class="icon">📄</span> Agreement</h2>
       <p>By downloading or using VitaCore, you agree to these Terms of Use. If you do not agree, please do not use the app. These terms apply to all users of VitaCore, including free and Pro subscribers.</p>
     </div>
@@ -308,9 +339,10 @@
       <p>VitaCore is licensed to you for personal, non-commercial use only. You may use the app to:</p>
       <ul>
         <li>Browse vitamin and supplement educational content</li>
-        <li>Track your daily supplement intake</li>
+        <li>Track your daily supplement intake, stock and history</li>
+        <li>Add your own supplements and doses</li>
         <li>Review supplement interaction information</li>
-        <li>Set personal supplement reminders</li>
+        <li>Set personal supplement reminders and use the VitaCore widgets</li>
         <li>Access sport and performance supplement guides</li>
       </ul>
     </div>
@@ -342,11 +374,14 @@
 
     <div class="card">
       <h2><span class="icon">💳</span> Subscription Terms</h2>
+      <h3>Free and Pro</h3>
+      <p>Daily tracking, reminders and widgets are free. VitaCore Pro is an optional monthly or annual subscription that unlocks extra features. The price and billing period are always shown in the app before you subscribe.</p>
+      <div class="divider"></div>
       <h3>Free Trial</h3>
-      <p>VitaCore Pro includes a 7-day free trial for new subscribers. Your trial begins on the date you subscribe. You will not be charged during the trial period.</p>
+      <p>When a free trial is offered, the app shows its length before you subscribe. Trials are for new subscribers only. You will not be charged during the trial, and you can cancel at least 24 hours before it ends to avoid being charged.</p>
       <div class="divider"></div>
       <h3>Auto-Renewal</h3>
-      <p>After the trial, your subscription auto-renews at the selected price (monthly or annual) unless cancelled at least 24 hours before the end of the current period. Renewal charges occur within 24 hours of the end of the current period.</p>
+      <p>Payment is charged to your Apple ID when you confirm the purchase (or when a free trial ends). Your subscription auto-renews at the selected price (monthly or annual) unless cancelled at least 24 hours before the end of the current period. Renewal charges occur within 24 hours of the end of the current period.</p>
       <div class="divider"></div>
       <h3>Cancellation</h3>
       <p>Cancel anytime via <strong>Settings → Apple ID → Subscriptions</strong>. No refunds are provided for partial subscription periods, except where required by law.</p>
@@ -362,7 +397,9 @@
 
     <div class="card">
       <h2><span class="icon">🌍</span> Governing Law</h2>
-      <p>These terms are governed by the laws of Lebanon and applicable international laws. Any disputes shall be resolved through binding arbitration or in the courts of Lebanon, unless otherwise required by local consumer protection law in your jurisdiction.</p>
+      <p>These terms are governed by the laws of Denmark. Any disputes shall be resolved by the courts of Denmark. This does not affect any mandatory consumer rights you have under the laws of the country where you live.</p>
+      <div class="divider"></div>
+      <p>If you are a consumer in the EU, you may also use the European Commission's Online Dispute Resolution platform at <a href="https://ec.europa.eu/consumers/odr" target="_blank" style="color:#2e7d32;">ec.europa.eu/consumers/odr</a>.</p>
     </div>
 
   </div>
